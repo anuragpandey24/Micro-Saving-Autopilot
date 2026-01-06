@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micro-Savings Autopilot - Save Automatically</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1a202c;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e3a8a;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #1e3a8a;
+        }
+
+        .cta-btn {
+            background: #10b981;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content .subheading {
+            font-size: 1.25rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .hero-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .hero-features li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #374151;
+        }
+
+        .hero-features li:before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1e3a8a;
+            border: 2px solid #1e3a8a;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 40px;
+            border: 12px solid #1e3a8a;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Trust Strip */
+        .trust-strip {
+            background: #f9fafb;
+            padding: 3rem 2rem;
+        }
+
+        .trust-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .trust-card {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .trust-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .trust-card h3 {
+            font-size: 1rem;
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .trust-card p {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+
+        /* Section Styles */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #1e3a8a;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #6b7280;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* How It Works */
+        .how-it-works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: #10b981;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step-card h3 {
+            font-size: 1.3rem;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+        }
+
+        .step-card p {
+            color: #6b7280;
+        }
+
+        .example-box {
+            background: #ecfdf5;
+            border: 2px solid #10b981;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .example-box h4 {
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+        }
+
+        .example-flow {
+            font-size: 1.5rem;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        /* Marketing Funnel */
+        .funnel-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .funnel-stage {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .funnel-stage::after {
+            content: "↓";
+            position: absolute;
+            bottom: -1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: #10b981;
+        }
+
+        .funnel-stage:last-child::after {
+            display: none;
+        }
+
+        .funnel-stage h3 {
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .funnel-items {
+            color: #6b7280;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .funnel-items span {
+            background: #f3f4f6;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .feature-card p {
+            color: #6b7280;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1.5rem;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1e3a8a;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question:hover {
+            background: #f9fafb;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1.5rem;
+            color: #6b7280;
+        }
+
+        .faq-answer.active {
+            max-height: 300px;
+            padding: 0 1.5rem 1.5rem;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            background: linear-gradient(135deg, #1e3a8a 0%, #10b981 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .final-cta h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .email-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .email-btn {
+            background: #1e3a8a;
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .email-btn:hover {
+            background: #1e40af;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a202c;
+            color: #9ca3af;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .trust-container,
+            .how-it-works-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .email-form {
+                flex-direction: column;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">Micro-Savings Autopilot</div>
+            <button class="mobile-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#how-it-works">How it Works</a></li>
+                <li><a href="#safety">Safety</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <a href="#cta" class="cta-btn">Get Early Access</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Save money automatically, every time you spend</h1>
+            <p class="subheading">We round up your UPI spends and save the spare change — safely and with your control.</p>
+            <ul class="hero-features">
+                <li>No budgeting required</li>
+                <li>Save in small amounts</li>
+                <li>100% user-approved mandates</li>
+            </ul>
+            <div class="hero-buttons">
+                <a href="#cta" class="cta-btn">Get Early Access</a>
+                <a href="#how-it-works" class="btn-secondary">See How It Works</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="phone-mockup">
+                📱<br>App Mockup
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <div class="trust-strip" id="safety">
+        <div class="trust-container">
+            <div class="trust-card">
+                <div class="trust-icon">🛡️</div>
+                <h3>Your mandates, your control</h3>
+                <p>You approve every mandate</p>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon">🔒</div>
+                <h3>No bank passwords stored</h3>
+                <p>Secure UPI-based transfers only</p>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon">⚙️</div>
+                <h3>Set your limits</h3>
+                <p>Control daily and monthly caps</p>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon">✖️</div>
+                <h3>Cancel anytime</h3>
+                <p>Full control, no lock-in</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works -->
+    <section id="how-it-works">
+        <h2>How It Works</h2>
+        <p class="section-subtitle">Simple, automatic, and completely under your control</p>
+        
+        <div class="how-it-works-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Link & Set Rules</h3>
+                <p>Connect your account and set your saving preferences with user-approved mandates</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>We Round Up Your Spends</h3>
+                <p>Every transaction is automatically rounded up to the nearest ₹10</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Your Savings Grow</h3>
+                <p>Watch your savings accumulate effortlessly in your dedicated wallet</p>
+            </div>
+        </div>
+
+        <div class="example-box">
+            <h4>Example:</h4>
+            <p class="example-flow">₹73 → ₹80 → ₹7 saved</p>
+            <p style="margin-top: 1rem; color: #6b7280;">The ₹7 difference goes straight to your savings wallet</p>
+        </div>
+    </section>
+
+    <!-- Marketing Funnel -->
+    <section>
+        <h2>Our Growth Journey</h2>
+        <p class="section-subtitle">How we're building awareness and trust</p>
+        
+        <div class="funnel-container">
+            <div class="funnel-stage">
+                <h3>Awareness</h3>
+                <div class="funnel-items">
+                    <span>Instagram Reels</span>
+                    <span>College Workshops</span>
+                    <span>Influencers</span>
+                </div>
+            </div>
+            <div class="funnel-stage">
+                <h3>Interest</h3>
+                <div class="funnel-items">
+                    <span>Demo videos</span>
+                    <span>"You saved ₹500 unknowingly"</span>
+                </div>
+            </div>
+            <div class="funnel-stage">
+                <h3>Consideration</h3>
+                <div class="funnel-items">
+                    <span>Free trial</span>
+                    <span>No minimum balance</span>
+                </div>
+            </div>
+            <div class="funnel-stage">
+                <h3>Conversion</h3>
+                <div class="funnel-items">
+                    <span>Simple onboarding</span>
+                    <span>One-click UPI mandate</span>
+                </div>
+            </div>
+            <div class="funnel-stage">
+                <h3>Retention</h3>
+                <div class="funnel-items">
+                    <span>Gamification</span>
+                    <span>Monthly reports</span>
+                    <span>Rewards</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+        <h2>Features</h2>
+        <p class="section-subtitle">Everything you need to save effortlessly</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Automatic Round-Up Savings</h3>
+                <p>Every transaction is rounded up automatically, saving spare change without you thinking about it</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Smart Saving Rules</h3>
+                <p>Set custom rules based on your spending patterns and financial goals</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Savings Goals</h3>
+                <p>Create specific goals and track your progress visually</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Monthly Reports</h3>
+                <p>Get detailed insights into your saving patterns and achievements</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎮</div>
+                <h3>Gamification & Streaks</h3>
+                <p>Earn badges and maintain saving streaks to stay motivated</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Withdrawal</h3>
+                <p>Access your savings anytime with instant transfer to your bank account</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <p class="section-subtitle">Everything you need to know</p>
+        
+        <div class="faq-container">
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    Will money be deducted unknowingly?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    No, absolutely not. Every saving action requires your explicit approval through UPI mandates. You set the limits, approve the mandate, and can cancel anytime. We never have access to deduct money without your permission.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    Is my money safe?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Yes. Your money is held in a regulated virtual payment address (VPA). We never store your bank passwords or PIN. All transfers happen through secure UPI protocols with bank-grade encryption.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    Can I stop anytime?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    Absolutely. You can pause or cancel your mandate at any time directly from the app. You can also withdraw your savings instantly to your bank account with no penalties or fees.
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" onclick="toggleFAQ(this)">
+                    Is there any minimum balance?
+                    <span>+</span>
+                </button>
+                <div class="faq-answer">
+                    No minimum balance required! Start saving with as little as ₹1. There are no monthly fees, no minimum deposit requirements, and no hidden charges.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <div class="final-cta" id="cta">
+        <h2>Start saving without effort today</h2>
+        <p>Join early access and build a stress-free saving habit.</p>
+        <form class="email-form" onsubmit="return handleSubmit(event)">
+            <input type="email" class="email-input" placeholder="Enter your email" required>
+            <button type="submit" class="email-btn">Join Waitlist</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Micro-Savings Autopilot.<br>
+        Concept product for academic and demonstration purposes only.<br>
+        No real banking or payment services are provided.</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function toggleFAQ(button) {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('span');
+            
+            answer.classList.toggle('active');
+            icon.textContent = answer.classList.contains('active') ? '−' : '+';
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your interest! This is a demo website - no data is being collected.');
+            return false;
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
